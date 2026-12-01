@@ -1,0 +1,46 @@
+{
+  "projects": [
+    {
+      "name": "Atlas Launch",
+      "owner": "Maya Chen",
+      "status": "Active",
+      "recentActivity": "Beta readiness review completed",
+      "priority": "High"
+    },
+    {
+      "name": "Beacon Docs",
+      "owner": "Theo Martin",
+      "status": "In review",
+      "recentActivity": "Contributor guide updated",
+      "priority": "Medium"
+    },
+    {
+      "name": "Cedar Mobile",
+      "owner": "Priya Shah",
+      "status": "Planning",
+      "recentActivity": "Discovery sessions scheduled",
+      "priority": "Low"
+    },
+    {
+      "name": "Drift Analytics",
+      "owner": "Jon Bell",
+      "status": "At risk",
+      "recentActivity": "Data pipeline incident escalated",
+      "priority": "Critical"
+    },
+    {
+      "name": "Ember Community",
+      "owner": "Sofia Reyes",
+      "status": "Active",
+      "recentActivity": "Community roadmap published",
+      "priority": "Medium"
+    },
+    {
+      "name": "Fjord Integrations",
+      "owner": "Amir Okafor",
+      "status": "Paused",
+      "recentActivity": "Partner API design awaiting approval",
+      "priority": "High"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Pulse</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Team overview</p>
+          <h1>Project Pulse</h1>
+        </div>
+        <p class="updated-label" id="updated-label">Project health at a glance</p>
+      </header>
+
+      <section class="summary" aria-label="Project summary">
+        <article class="summary-card">
+          <span class="summary-label">Active projects</span>
+          <strong id="active-count">0</strong>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Needs attention</span>
+          <strong id="attention-count">0</strong>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Team owners</span>
+          <strong id="owner-count">0</strong>
+        </article>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <h2>Projects</h2>
+          <p id="project-count">Loading projects...</p>
+        </div>
+        <div class="project-grid" id="project-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script>
+      const grid = document.querySelector("#project-grid");
+      const projectCount = document.querySelector("#project-count");
+
+      function slugify(value) {
+        return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+      }
+
+      async function loadProjects() {
+        try {
+          const response = await fetch("project-data.json");
+          if (!response.ok) {
+            throw new Error(`Unable to load project data (${response.status})`);
+          }
+
+          const data = await response.json();
+          const projects = data.projects;
+          grid.replaceChildren();
+
+          projects.forEach((project) => {
+            const card = document.createElement("article");
+            card.className = "project-card";
+            card.innerHTML = `
+              <div class="project-card-header">
+                <div>
+                  <p class="project-owner">${project.owner}</p>
+                  <h3>${project.name}</h3>
+                </div>
+                <span class="status-badge status-${slugify(project.status)}">${project.status}</span>
+              </div>
+              <dl class="project-details">
+                <div>
+                  <dt>Recent activity</dt>
+                  <dd>${project.recentActivity}</dd>
+                </div>
+                <div>
+                  <dt>Priority</dt>
+                  <dd><span class="priority priority-${slugify(project.priority)}">${project.priority}</span></dd>
+                </div>
+              </dl>
+            `;
+            grid.appendChild(card);
+          });
+
+          projectCount.textContent = `${projects.length} project${projects.length === 1 ? "" : "s"}`;
+          document.querySelector("#active-count").textContent =
+            projects.filter((project) => ["Active", "In review"].includes(project.status)).length;
+          document.querySelector("#attention-count").textContent =
+            projects.filter((project) => ["At risk", "Paused", "Critical"].includes(project.status) ||
+              ["Critical", "High"].includes(project.priority)).length;
+          document.querySelector("#owner-count").textContent =
+            new Set(projects.map((project) => project.owner)).size;
+        } catch (error) {
+          projectCount.textContent = "Project data unavailable";
+          grid.innerHTML = `<p class="error-message" role="alert">${error.message}</p>`;
+        }
+      }
+
+      loadProjects();
+    </script>
+  </body>
+</html>
